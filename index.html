@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Family Documents Manager</title>
+    <script>
+      // Safeguard against sandbox/iframe environment or browser extension errors
+      // where `window.fetch` is read-only (getter-only) and assigning to it throws.
+      (function() {
+        try {
+          const desc = Object.getOwnPropertyDescriptor(window, 'fetch') || 
+                       Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');
+          if (desc && !desc.writable && !desc.set) {
+            let currentFetch = window.fetch;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get() {
+                return currentFetch;
+              },
+              set(v) {
+                currentFetch = v;
+              }
+            });
+          }
+        } catch (e) {
+          try {
+            let currentFetch = window.fetch;
+            window.fetch = function(...args) {
+              return currentFetch.apply(this, args);
+            };
+          } catch (err) {
+            console.warn("Failed to patch fetch:", err);
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

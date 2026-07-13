@@ -1,0 +1,8 @@
+{
+  "name": "Remix: FamilyDocs",
+  "description": "An offline-first, highly secure document vault built with latest Material Design 3 guidelines for storing and organizing PDF, JPEG, PNG, and text documents locally and privately.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
